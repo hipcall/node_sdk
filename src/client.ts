@@ -94,6 +94,164 @@ import type {
   UserUpdate,
   VoicemailListResponse,
   VoicemailResponse,
+  CreateActivityRequest,
+  CreateActivityResponse,
+  CreateAnnouncementCallRequest,
+  CreateAnnouncementCallResponse,
+  CreateContentArticleRequest,
+  CreateContentArticleResponse,
+  CreateContentCategoryRequest,
+  CreateContentCategoryResponse,
+  CreateCustomerPortalSessionRequest,
+  CreateCustomerPortalSessionResponse,
+  CreateDealPaymentRequest,
+  CreateDealPaymentResponse,
+  CreateDealRequest,
+  CreateDealResponse,
+  CreateSipConnectionRequest,
+  CreateSipConnectionResponse,
+  CreateSpeedDialRequest,
+  CreateSpeedDialResponse,
+  CreateWebhookRequest,
+  CreateWebhookResponse,
+  DecideDealPaymentRefundServiceRequest,
+  DecideDealPaymentRefundServiceResponse,
+  EndDealRequest,
+  EndDealResponse,
+  FindContentArticleTextMatchesRequest,
+  FindContentArticleTextMatchesResponse,
+  FulfillDealPaymentScheduleItemRequest,
+  FulfillDealPaymentScheduleItemResponse,
+  FulfillPaymentRequest,
+  FulfillPaymentResponse,
+  GetActivityTypesResponse,
+  GetArticleResponse,
+  GetArticleWorkingCopyResponse,
+  GetBrandResponse,
+  GetBrandsResponse,
+  GetCallDealResponse,
+  GetCompanyActivitiesParams,
+  GetCompanyActivitiesResponse,
+  GetContactActivitiesParams,
+  GetContactActivitiesResponse,
+  GetContentArticlesParams,
+  GetContentArticlesResponse,
+  GetContentCategoriesResponse,
+  GetContentResponse,
+  GetContentsResponse,
+  GetDealActivitiesParams,
+  GetDealActivitiesResponse,
+  GetDealCustomFieldsParams,
+  GetDealCustomFieldsResponse,
+  GetDealPaymentScheduleParams,
+  GetDealPaymentScheduleResponse,
+  GetDealPaymentsParams,
+  GetDealPaymentsResponse,
+  GetMediaListParams,
+  GetMediaListResponse,
+  GetMediaResponse,
+  GetMediaUsagesResponse,
+  GetMyActivitiesLastSeenResponse,
+  GetMyActivitiesParams,
+  GetMyActivitiesResponse,
+  GetNumberOfferingsParams,
+  GetNumberOfferingsResponse,
+  GetPaymentsParams,
+  GetPaymentsResponse,
+  GetPipelinesResponse,
+  GetProductCategoriesParams,
+  GetProductCategoriesResponse,
+  GetProductResponse,
+  GetProductsParams,
+  GetProductsResponse,
+  GetSipConnectionResponse,
+  GetSipConnectionsParams,
+  GetSipConnectionsResponse,
+  GetSpeedDialResponse,
+  GetSpeedDialsParams,
+  GetSpeedDialsResponse,
+  GetWebhookDeliveriesParams,
+  GetWebhookDeliveriesResponse,
+  GetWebhookDeliveryResponse,
+  GetWebhookEventTypesResponse,
+  GetWebhookResponse,
+  GetWebhooksResponse,
+  LookupByLinkedinParams,
+  LookupByLinkedinResponse,
+  LookupByWebsiteParams,
+  LookupByWebsiteResponse,
+  MarkDealLostRequest,
+  MarkDealLostResponse,
+  MarkDealWonRequest,
+  MarkDealWonResponse,
+  PublishArticleRequest,
+  PublishArticleResponse,
+  RefundDealPaymentRequest,
+  RefundDealPaymentResponse,
+  RemoveDealEndRequest,
+  RemoveDealEndResponse,
+  ReopenDealRequest,
+  ReopenDealResponse,
+  ReorderCategoryArticlesRequest,
+  ReorderCategoryArticlesResponse,
+  ReorderContentCategoriesRequest,
+  ReorderContentCategoriesResponse,
+  ReplaceCompanyRequest,
+  ReplaceCompanyResponse,
+  ReplaceContactRequest,
+  ReplaceContactResponse,
+  ReplaceConversationRequest,
+  ReplaceConversationResponse,
+  ReplaceInboxRequest,
+  ReplaceInboxResponse,
+  ReplaceTaskRequest,
+  ReplaceTaskResponse,
+  ReplaceUserRequest,
+  ReplaceUserResponse,
+  ResendFailedWebhookDeliveriesRequest,
+  ResendFailedWebhookDeliveriesResponse,
+  ResendWebhookDeliveryResponse,
+  ResetSipConnectionPasswordResponse,
+  RotateWebhookSecretResponse,
+  SetCallDealRequest,
+  SetCallDealResponse,
+  SetDealLineItemsRequest,
+  SetDealLineItemsResponse,
+  SetDealPaymentSchedulePriorAnswerRequest,
+  SetDealPaymentSchedulePriorAnswerResponse,
+  SetDealStageRequest,
+  SetDealStageResponse,
+  SetMyActivitiesLastSeenRequest,
+  SetMyActivitiesLastSeenResponse,
+  SubmitArticleRequest,
+  SubmitArticleResponse,
+  TestWebhookResponse,
+  UpdateAppInstallationSettingsRequest,
+  UpdateAppInstallationSettingsResponse,
+  UpdateArticleRequest,
+  UpdateArticleResponse,
+  UpdateArticleWorkingCopyRequest,
+  UpdateArticleWorkingCopyResponse,
+  UpdateCategoryRequest,
+  UpdateCategoryResponse,
+  UpdateDealEndRequest,
+  UpdateDealEndResponse,
+  UpdateDealPaymentScheduleItemRequest,
+  UpdateDealPaymentScheduleItemResponse,
+  UpdateDealRequest,
+  UpdateDealResponse,
+  UpdateSipConnectionRequest,
+  UpdateSipConnectionResponse,
+  UpdateSpeedDialRequest,
+  UpdateSpeedDialResponse,
+  UpdateWebhookRequest,
+  UpdateWebhookResponse,
+  UploadMediaRequest,
+  UploadMediaResponse,
+  UpsertContentArticleByKeyRequest,
+  UpsertContentArticleByKeyResponse,
+  VoidDealPaymentRequest,
+  VoidDealPaymentResponse,
 } from "./models.js";
 
 export interface HipcallClientOptions {
@@ -180,7 +338,20 @@ export class HipcallBaseClient {
   public static buildParams(params: Record<string, any>): Record<string, string> {
     const out: Record<string, string> = {};
     for (const [k, v] of Object.entries(params)) {
-      if (v !== undefined && v !== null) {
+      if (v === undefined || v === null) continue;
+      if (typeof v === "object" && !Array.isArray(v)) {
+        for (const [subKey, subVal] of Object.entries(v)) {
+          if (subVal === undefined || subVal === null) continue;
+          const fullKey = `${k}[${subKey}]`;
+          if (Array.isArray(subVal)) {
+            out[fullKey] = subVal.join(",");
+          } else {
+            out[fullKey] = typeof subVal === "boolean" ? String(subVal).toLowerCase() : String(subVal);
+          }
+        }
+      } else if (Array.isArray(v)) {
+        out[k] = v.join(",");
+      } else {
         out[k] = typeof v === "boolean" ? String(v).toLowerCase() : String(v);
       }
     }
@@ -1586,6 +1757,1206 @@ export class Client extends HipcallBaseClient {
 
   public async createAttribution(body: AttributionCreate): Promise<AttributionResponse> {
     return this.create_attribution(body);
+  }
+
+
+  // =========================================================================
+  // Extended Hipcall API v3 Endpoints (OpenAPI parity: +94 endpoints)
+  // =========================================================================
+
+  /**
+   * List brands
+   */
+  public async get_brands(): Promise<GetBrandsResponse> {
+    const url = `${this.baseUrl}/api/v3/brands`;
+    return this.request<GetBrandsResponse>("GET", url);
+  }
+
+  public async getBrands(): Promise<GetBrandsResponse> {
+    return this.get_brands();
+  }
+
+  /**
+   * Get a brand
+   */
+  public async get_brand(id: number | string): Promise<GetBrandResponse> {
+    const url = `${this.baseUrl}/api/v3/brands/${id}`;
+    return this.request<GetBrandResponse>("GET", url);
+  }
+
+  public async getBrand(id: number | string): Promise<GetBrandResponse> {
+    return this.get_brand(id);
+  }
+
+  /**
+   * Update a user (PUT alias)
+   */
+  public async replace_user(id: number | string, body?: ReplaceUserRequest | null): Promise<ReplaceUserResponse> {
+    const url = `${this.baseUrl}/api/v3/users/${id}`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<ReplaceUserResponse>("PUT", url, { json: payload });
+  }
+
+  public async replaceUser(id: number | string, body?: ReplaceUserRequest | null): Promise<ReplaceUserResponse> {
+    return this.replace_user(id, body);
+  }
+
+  /**
+   * Record an activity
+   */
+  public async create_activity(body?: CreateActivityRequest | null): Promise<CreateActivityResponse> {
+    const url = `${this.baseUrl}/api/v3/activities`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<CreateActivityResponse>("POST", url, { json: payload });
+  }
+
+  public async createActivity(body?: CreateActivityRequest | null): Promise<CreateActivityResponse> {
+    return this.create_activity(body);
+  }
+
+  /**
+   * List activity types
+   */
+  public async get_activity_types(): Promise<GetActivityTypesResponse> {
+    const url = `${this.baseUrl}/api/v3/activity-types`;
+    return this.request<GetActivityTypesResponse>("GET", url);
+  }
+
+  public async getActivityTypes(): Promise<GetActivityTypesResponse> {
+    return this.get_activity_types();
+  }
+
+  /**
+   * List a company's activities
+   */
+  public async get_company_activities(company_id: number | string, params?: GetCompanyActivitiesParams | null): Promise<GetCompanyActivitiesResponse> {
+    const url = `${this.baseUrl}/api/v3/companies/${company_id}/activities`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<GetCompanyActivitiesResponse>("GET", url, { params: queryParams });
+  }
+
+  public async getCompanyActivities(company_id: number | string, params?: GetCompanyActivitiesParams | null): Promise<GetCompanyActivitiesResponse> {
+    return this.get_company_activities(company_id, params);
+  }
+
+  /**
+   * List a contact's activities
+   */
+  public async get_contact_activities(contact_id: number | string, params?: GetContactActivitiesParams | null): Promise<GetContactActivitiesResponse> {
+    const url = `${this.baseUrl}/api/v3/contacts/${contact_id}/activities`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<GetContactActivitiesResponse>("GET", url, { params: queryParams });
+  }
+
+  public async getContactActivities(contact_id: number | string, params?: GetContactActivitiesParams | null): Promise<GetContactActivitiesResponse> {
+    return this.get_contact_activities(contact_id, params);
+  }
+
+  /**
+   * List a deal's activities
+   */
+  public async get_deal_activities(deal_id: number | string, params?: GetDealActivitiesParams | null): Promise<GetDealActivitiesResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${deal_id}/activities`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<GetDealActivitiesResponse>("GET", url, { params: queryParams });
+  }
+
+  public async getDealActivities(deal_id: number | string, params?: GetDealActivitiesParams | null): Promise<GetDealActivitiesResponse> {
+    return this.get_deal_activities(deal_id, params);
+  }
+
+  /**
+   * List activities on records assigned to you
+   */
+  public async get_my_activities(params?: GetMyActivitiesParams | null): Promise<GetMyActivitiesResponse> {
+    const url = `${this.baseUrl}/api/v3/me/activities`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<GetMyActivitiesResponse>("GET", url, { params: queryParams });
+  }
+
+  public async getMyActivities(params?: GetMyActivitiesParams | null): Promise<GetMyActivitiesResponse> {
+    return this.get_my_activities(params);
+  }
+
+  /**
+   * Get your activity feed read position
+   */
+  public async get_my_activities_last_seen(): Promise<GetMyActivitiesLastSeenResponse> {
+    const url = `${this.baseUrl}/api/v3/me/activities/last_seen`;
+    return this.request<GetMyActivitiesLastSeenResponse>("GET", url);
+  }
+
+  public async getMyActivitiesLastSeen(): Promise<GetMyActivitiesLastSeenResponse> {
+    return this.get_my_activities_last_seen();
+  }
+
+  /**
+   * Set your activity feed read position
+   */
+  public async set_my_activities_last_seen(body?: SetMyActivitiesLastSeenRequest | null): Promise<SetMyActivitiesLastSeenResponse> {
+    const url = `${this.baseUrl}/api/v3/me/activities/last_seen`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<SetMyActivitiesLastSeenResponse>("PUT", url, { json: payload });
+  }
+
+  public async setMyActivitiesLastSeen(body?: SetMyActivitiesLastSeenRequest | null): Promise<SetMyActivitiesLastSeenResponse> {
+    return this.set_my_activities_last_seen(body);
+  }
+
+  /**
+   * Record an app installation's settings
+   */
+  public async update_app_installation_settings(installation_uuid: string, body: UpdateAppInstallationSettingsRequest): Promise<UpdateAppInstallationSettingsResponse> {
+    const url = `${this.baseUrl}/api/v3/app-installations/${installation_uuid}/settings`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<UpdateAppInstallationSettingsResponse>("PUT", url, { json: payload });
+  }
+
+  public async updateAppInstallationSettings(installation_uuid: string, body: UpdateAppInstallationSettingsRequest): Promise<UpdateAppInstallationSettingsResponse> {
+    return this.update_app_installation_settings(installation_uuid, body);
+  }
+
+  /**
+   * Update a company (PUT alias)
+   */
+  public async replace_company(id: number | string, body?: ReplaceCompanyRequest | null): Promise<ReplaceCompanyResponse> {
+    const url = `${this.baseUrl}/api/v3/companies/${id}`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<ReplaceCompanyResponse>("PUT", url, { json: payload });
+  }
+
+  public async replaceCompany(id: number | string, body?: ReplaceCompanyRequest | null): Promise<ReplaceCompanyResponse> {
+    return this.replace_company(id, body);
+  }
+
+  /**
+   * Update a contact (PUT alias)
+   */
+  public async replace_contact(id: number | string, body?: ReplaceContactRequest | null): Promise<ReplaceContactResponse> {
+    const url = `${this.baseUrl}/api/v3/contacts/${id}`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<ReplaceContactResponse>("PUT", url, { json: payload });
+  }
+
+  public async replaceContact(id: number | string, body?: ReplaceContactRequest | null): Promise<ReplaceContactResponse> {
+    return this.replace_contact(id, body);
+  }
+
+  /**
+   * Look up a record by LinkedIn address
+   */
+  public async lookup_by_linkedin(params?: LookupByLinkedinParams | null): Promise<LookupByLinkedinResponse> {
+    const url = `${this.baseUrl}/api/v3/lookup/by_linkedin`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<LookupByLinkedinResponse>("GET", url, { params: queryParams });
+  }
+
+  public async lookupByLinkedin(params?: LookupByLinkedinParams | null): Promise<LookupByLinkedinResponse> {
+    return this.lookup_by_linkedin(params);
+  }
+
+  /**
+   * Look up a company by website address
+   */
+  public async lookup_by_website(params?: LookupByWebsiteParams | null): Promise<LookupByWebsiteResponse> {
+    const url = `${this.baseUrl}/api/v3/lookup/by_website`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<LookupByWebsiteResponse>("GET", url, { params: queryParams });
+  }
+
+  public async lookupByWebsite(params?: LookupByWebsiteParams | null): Promise<LookupByWebsiteResponse> {
+    return this.lookup_by_website(params);
+  }
+
+  /**
+   * Update a conversation (PUT alias)
+   */
+  public async replace_conversation(id: string, body?: ReplaceConversationRequest | null): Promise<ReplaceConversationResponse> {
+    const url = `${this.baseUrl}/api/v3/conversations/${id}`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<ReplaceConversationResponse>("PUT", url, { json: payload });
+  }
+
+  public async replaceConversation(id: string, body?: ReplaceConversationRequest | null): Promise<ReplaceConversationResponse> {
+    return this.replace_conversation(id, body);
+  }
+
+  /**
+   * Update an inbox (PUT alias)
+   */
+  public async replace_inbox(id: string, body?: ReplaceInboxRequest | null): Promise<ReplaceInboxResponse> {
+    const url = `${this.baseUrl}/api/v3/inbox/${id}`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<ReplaceInboxResponse>("PUT", url, { json: payload });
+  }
+
+  public async replaceInbox(id: string, body?: ReplaceInboxRequest | null): Promise<ReplaceInboxResponse> {
+    return this.replace_inbox(id, body);
+  }
+
+  /**
+   * Get a knowledge base article
+   */
+  public async get_article(id: number | string): Promise<GetArticleResponse> {
+    const url = `${this.baseUrl}/api/v3/articles/${id}`;
+    return this.request<GetArticleResponse>("GET", url);
+  }
+
+  public async getArticle(id: number | string): Promise<GetArticleResponse> {
+    return this.get_article(id);
+  }
+
+  /**
+   * Update a knowledge base article
+   */
+  public async update_article(id: number | string, body?: UpdateArticleRequest | null): Promise<UpdateArticleResponse> {
+    const url = `${this.baseUrl}/api/v3/articles/${id}`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<UpdateArticleResponse>("PATCH", url, { json: payload });
+  }
+
+  public async updateArticle(id: number | string, body?: UpdateArticleRequest | null): Promise<UpdateArticleResponse> {
+    return this.update_article(id, body);
+  }
+
+  /**
+   * Publish a knowledge base article
+   */
+  public async publish_article(id: number | string, body?: PublishArticleRequest | null): Promise<PublishArticleResponse> {
+    const url = `${this.baseUrl}/api/v3/articles/${id}/publish`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<PublishArticleResponse>("POST", url, { json: payload });
+  }
+
+  public async publishArticle(id: number | string, body?: PublishArticleRequest | null): Promise<PublishArticleResponse> {
+    return this.publish_article(id, body);
+  }
+
+  /**
+   * Withdraw an article's review request
+   */
+  public async withdraw_article_submission(id: number | string): Promise<void> {
+    const url = `${this.baseUrl}/api/v3/articles/${id}/submit`;
+    return this.request<void>("DELETE", url);
+  }
+
+  public async withdrawArticleSubmission(id: number | string): Promise<void> {
+    return this.withdraw_article_submission(id);
+  }
+
+  /**
+   * Submit an article for review
+   */
+  public async submit_article(id: number | string, body?: SubmitArticleRequest | null): Promise<SubmitArticleResponse> {
+    const url = `${this.baseUrl}/api/v3/articles/${id}/submit`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<SubmitArticleResponse>("POST", url, { json: payload });
+  }
+
+  public async submitArticle(id: number | string, body?: SubmitArticleRequest | null): Promise<SubmitArticleResponse> {
+    return this.submit_article(id, body);
+  }
+
+  /**
+   * Discard an article's working copy
+   */
+  public async delete_article_working_copy(id: number | string): Promise<void> {
+    const url = `${this.baseUrl}/api/v3/articles/${id}/working-copy`;
+    return this.request<void>("DELETE", url);
+  }
+
+  public async deleteArticleWorkingCopy(id: number | string): Promise<void> {
+    return this.delete_article_working_copy(id);
+  }
+
+  /**
+   * Get an article's working copy
+   */
+  public async get_article_working_copy(id: number | string): Promise<GetArticleWorkingCopyResponse> {
+    const url = `${this.baseUrl}/api/v3/articles/${id}/working-copy`;
+    return this.request<GetArticleWorkingCopyResponse>("GET", url);
+  }
+
+  public async getArticleWorkingCopy(id: number | string): Promise<GetArticleWorkingCopyResponse> {
+    return this.get_article_working_copy(id);
+  }
+
+  /**
+   * Update an article's working copy
+   */
+  public async update_article_working_copy(id: number | string, body?: UpdateArticleWorkingCopyRequest | null): Promise<UpdateArticleWorkingCopyResponse> {
+    const url = `${this.baseUrl}/api/v3/articles/${id}/working-copy`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<UpdateArticleWorkingCopyResponse>("PUT", url, { json: payload });
+  }
+
+  public async updateArticleWorkingCopy(id: number | string, body?: UpdateArticleWorkingCopyRequest | null): Promise<UpdateArticleWorkingCopyResponse> {
+    return this.update_article_working_copy(id, body);
+  }
+
+  /**
+   * Update a knowledge base category
+   */
+  public async update_category(id: number | string, body?: UpdateCategoryRequest | null): Promise<UpdateCategoryResponse> {
+    const url = `${this.baseUrl}/api/v3/categories/${id}`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<UpdateCategoryResponse>("PATCH", url, { json: payload });
+  }
+
+  public async updateCategory(id: number | string, body?: UpdateCategoryRequest | null): Promise<UpdateCategoryResponse> {
+    return this.update_category(id, body);
+  }
+
+  /**
+   * Reorder a category's articles
+   */
+  public async reorder_category_articles(id: number | string, body?: ReorderCategoryArticlesRequest | null): Promise<ReorderCategoryArticlesResponse> {
+    const url = `${this.baseUrl}/api/v3/categories/${id}/articles/order`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<ReorderCategoryArticlesResponse>("PUT", url, { json: payload });
+  }
+
+  public async reorderCategoryArticles(id: number | string, body?: ReorderCategoryArticlesRequest | null): Promise<ReorderCategoryArticlesResponse> {
+    return this.reorder_category_articles(id, body);
+  }
+
+  /**
+   * List knowledge bases
+   */
+  public async get_contents(): Promise<GetContentsResponse> {
+    const url = `${this.baseUrl}/api/v3/contents`;
+    return this.request<GetContentsResponse>("GET", url);
+  }
+
+  public async getContents(): Promise<GetContentsResponse> {
+    return this.get_contents();
+  }
+
+  /**
+   * List knowledge base articles
+   */
+  public async get_content_articles(content_id: number | string, params?: GetContentArticlesParams | null): Promise<GetContentArticlesResponse> {
+    const url = `${this.baseUrl}/api/v3/contents/${content_id}/articles`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<GetContentArticlesResponse>("GET", url, { params: queryParams });
+  }
+
+  public async getContentArticles(content_id: number | string, params?: GetContentArticlesParams | null): Promise<GetContentArticlesResponse> {
+    return this.get_content_articles(content_id, params);
+  }
+
+  /**
+   * Create a knowledge base article
+   */
+  public async create_content_article(content_id: number | string, body?: CreateContentArticleRequest | null): Promise<CreateContentArticleResponse> {
+    const url = `${this.baseUrl}/api/v3/contents/${content_id}/articles`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<CreateContentArticleResponse>("POST", url, { json: payload });
+  }
+
+  public async createContentArticle(content_id: number | string, body?: CreateContentArticleRequest | null): Promise<CreateContentArticleResponse> {
+    return this.create_content_article(content_id, body);
+  }
+
+  /**
+   * Create or update a knowledge base article by key
+   */
+  public async upsert_content_article_by_key(content_id: number | string, external_key: string, body?: UpsertContentArticleByKeyRequest | null): Promise<UpsertContentArticleByKeyResponse> {
+    const url = `${this.baseUrl}/api/v3/contents/${content_id}/articles/by-key/${external_key}`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<UpsertContentArticleByKeyResponse>("PUT", url, { json: payload });
+  }
+
+  public async upsertContentArticleByKey(content_id: number | string, external_key: string, body?: UpsertContentArticleByKeyRequest | null): Promise<UpsertContentArticleByKeyResponse> {
+    return this.upsert_content_article_by_key(content_id, external_key, body);
+  }
+
+  /**
+   * List articles that contain interface texts
+   */
+  public async find_content_article_text_matches(content_id: number | string, body?: FindContentArticleTextMatchesRequest | null): Promise<FindContentArticleTextMatchesResponse> {
+    const url = `${this.baseUrl}/api/v3/contents/${content_id}/articles/text-matches`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<FindContentArticleTextMatchesResponse>("POST", url, { json: payload });
+  }
+
+  public async findContentArticleTextMatches(content_id: number | string, body?: FindContentArticleTextMatchesRequest | null): Promise<FindContentArticleTextMatchesResponse> {
+    return this.find_content_article_text_matches(content_id, body);
+  }
+
+  /**
+   * List knowledge base categories
+   */
+  public async get_content_categories(content_id: number | string): Promise<GetContentCategoriesResponse> {
+    const url = `${this.baseUrl}/api/v3/contents/${content_id}/categories`;
+    return this.request<GetContentCategoriesResponse>("GET", url);
+  }
+
+  public async getContentCategories(content_id: number | string): Promise<GetContentCategoriesResponse> {
+    return this.get_content_categories(content_id);
+  }
+
+  /**
+   * Create a knowledge base category
+   */
+  public async create_content_category(content_id: number | string, body?: CreateContentCategoryRequest | null): Promise<CreateContentCategoryResponse> {
+    const url = `${this.baseUrl}/api/v3/contents/${content_id}/categories`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<CreateContentCategoryResponse>("POST", url, { json: payload });
+  }
+
+  public async createContentCategory(content_id: number | string, body?: CreateContentCategoryRequest | null): Promise<CreateContentCategoryResponse> {
+    return this.create_content_category(content_id, body);
+  }
+
+  /**
+   * Reorder knowledge base categories
+   */
+  public async reorder_content_categories(content_id: number | string, body?: ReorderContentCategoriesRequest | null): Promise<ReorderContentCategoriesResponse> {
+    const url = `${this.baseUrl}/api/v3/contents/${content_id}/categories/order`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<ReorderContentCategoriesResponse>("PUT", url, { json: payload });
+  }
+
+  public async reorderContentCategories(content_id: number | string, body?: ReorderContentCategoriesRequest | null): Promise<ReorderContentCategoriesResponse> {
+    return this.reorder_content_categories(content_id, body);
+  }
+
+  /**
+   * Get a knowledge base
+   */
+  public async get_content(id: number | string): Promise<GetContentResponse> {
+    const url = `${this.baseUrl}/api/v3/contents/${id}`;
+    return this.request<GetContentResponse>("GET", url);
+  }
+
+  public async getContent(id: number | string): Promise<GetContentResponse> {
+    return this.get_content(id);
+  }
+
+  /**
+   * List media
+   */
+  public async get_media_list(params?: GetMediaListParams | null): Promise<GetMediaListResponse> {
+    const url = `${this.baseUrl}/api/v3/media`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<GetMediaListResponse>("GET", url, { params: queryParams });
+  }
+
+  public async getMediaList(params?: GetMediaListParams | null): Promise<GetMediaListResponse> {
+    return this.get_media_list(params);
+  }
+
+  /**
+   * Upload an image
+   */
+  public async upload_media(body?: UploadMediaRequest | null): Promise<UploadMediaResponse> {
+    const url = `${this.baseUrl}/api/v3/media`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<UploadMediaResponse>("POST", url, { json: payload });
+  }
+
+  public async uploadMedia(body?: UploadMediaRequest | null): Promise<UploadMediaResponse> {
+    return this.upload_media(body);
+  }
+
+  /**
+   * Get a media file
+   */
+  public async get_media(uuid: string): Promise<GetMediaResponse> {
+    const url = `${this.baseUrl}/api/v3/media/${uuid}`;
+    return this.request<GetMediaResponse>("GET", url);
+  }
+
+  public async getMedia(uuid: string): Promise<GetMediaResponse> {
+    return this.get_media(uuid);
+  }
+
+  /**
+   * List media usages
+   */
+  public async get_media_usages(uuid: string): Promise<GetMediaUsagesResponse> {
+    const url = `${this.baseUrl}/api/v3/media/${uuid}/usages`;
+    return this.request<GetMediaUsagesResponse>("GET", url);
+  }
+
+  public async getMediaUsages(uuid: string): Promise<GetMediaUsagesResponse> {
+    return this.get_media_usages(uuid);
+  }
+
+  /**
+   * Get the deal of a call
+   */
+  public async get_call_deal(call_id: string): Promise<GetCallDealResponse> {
+    const url = `${this.baseUrl}/api/v3/calls/${call_id}/deal`;
+    return this.request<GetCallDealResponse>("GET", url);
+  }
+
+  public async getCallDeal(call_id: string): Promise<GetCallDealResponse> {
+    return this.get_call_deal(call_id);
+  }
+
+  /**
+   * Set the deal of a call
+   */
+  public async set_call_deal(call_id: string, body?: SetCallDealRequest | null): Promise<SetCallDealResponse> {
+    const url = `${this.baseUrl}/api/v3/calls/${call_id}/deal`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<SetCallDealResponse>("PUT", url, { json: payload });
+  }
+
+  public async setCallDeal(call_id: string, body?: SetCallDealRequest | null): Promise<SetCallDealResponse> {
+    return this.set_call_deal(call_id, body);
+  }
+
+  /**
+   * Place an announcement call
+   */
+  public async create_announcement_call(body?: CreateAnnouncementCallRequest | null): Promise<CreateAnnouncementCallResponse> {
+    const url = `${this.baseUrl}/api/v3/calls/announcement`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<CreateAnnouncementCallResponse>("POST", url, { json: payload });
+  }
+
+  public async createAnnouncementCall(body?: CreateAnnouncementCallRequest | null): Promise<CreateAnnouncementCallResponse> {
+    return this.create_announcement_call(body);
+  }
+
+  /**
+   * List numbers for sale
+   */
+  public async get_number_offerings(params?: GetNumberOfferingsParams | null): Promise<GetNumberOfferingsResponse> {
+    const url = `${this.baseUrl}/api/v3/numbers/offerings`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<GetNumberOfferingsResponse>("GET", url, { params: queryParams });
+  }
+
+  public async getNumberOfferings(params?: GetNumberOfferingsParams | null): Promise<GetNumberOfferingsResponse> {
+    return this.get_number_offerings(params);
+  }
+
+  /**
+   * List SIP connections
+   */
+  public async get_sip_connections(params?: GetSipConnectionsParams | null): Promise<GetSipConnectionsResponse> {
+    const url = `${this.baseUrl}/api/v3/sip-connections`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<GetSipConnectionsResponse>("GET", url, { params: queryParams });
+  }
+
+  public async getSipConnections(params?: GetSipConnectionsParams | null): Promise<GetSipConnectionsResponse> {
+    return this.get_sip_connections(params);
+  }
+
+  /**
+   * Create a SIP connection
+   */
+  public async create_sip_connection(body?: CreateSipConnectionRequest | null): Promise<CreateSipConnectionResponse> {
+    const url = `${this.baseUrl}/api/v3/sip-connections`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<CreateSipConnectionResponse>("POST", url, { json: payload });
+  }
+
+  public async createSipConnection(body?: CreateSipConnectionRequest | null): Promise<CreateSipConnectionResponse> {
+    return this.create_sip_connection(body);
+  }
+
+  /**
+   * Get a SIP connection
+   */
+  public async get_sip_connection(id: number | string): Promise<GetSipConnectionResponse> {
+    const url = `${this.baseUrl}/api/v3/sip-connections/${id}`;
+    return this.request<GetSipConnectionResponse>("GET", url);
+  }
+
+  public async getSipConnection(id: number | string): Promise<GetSipConnectionResponse> {
+    return this.get_sip_connection(id);
+  }
+
+  /**
+   * Update a SIP connection
+   */
+  public async update_sip_connection(id: number | string, body?: UpdateSipConnectionRequest | null): Promise<UpdateSipConnectionResponse> {
+    const url = `${this.baseUrl}/api/v3/sip-connections/${id}`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<UpdateSipConnectionResponse>("PATCH", url, { json: payload });
+  }
+
+  public async updateSipConnection(id: number | string, body?: UpdateSipConnectionRequest | null): Promise<UpdateSipConnectionResponse> {
+    return this.update_sip_connection(id, body);
+  }
+
+  /**
+   * Generate a new password for a SIP connection
+   */
+  public async reset_sip_connection_password(id: number | string): Promise<ResetSipConnectionPasswordResponse> {
+    const url = `${this.baseUrl}/api/v3/sip-connections/${id}/reset-password`;
+    return this.request<ResetSipConnectionPasswordResponse>("POST", url);
+  }
+
+  public async resetSipConnectionPassword(id: number | string): Promise<ResetSipConnectionPasswordResponse> {
+    return this.reset_sip_connection_password(id);
+  }
+
+  /**
+   * List speed dials
+   */
+  public async get_speed_dials(params?: GetSpeedDialsParams | null): Promise<GetSpeedDialsResponse> {
+    const url = `${this.baseUrl}/api/v3/speed-dials`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<GetSpeedDialsResponse>("GET", url, { params: queryParams });
+  }
+
+  public async getSpeedDials(params?: GetSpeedDialsParams | null): Promise<GetSpeedDialsResponse> {
+    return this.get_speed_dials(params);
+  }
+
+  /**
+   * Create a speed dial
+   */
+  public async create_speed_dial(body?: CreateSpeedDialRequest | null): Promise<CreateSpeedDialResponse> {
+    const url = `${this.baseUrl}/api/v3/speed-dials`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<CreateSpeedDialResponse>("POST", url, { json: payload });
+  }
+
+  public async createSpeedDial(body?: CreateSpeedDialRequest | null): Promise<CreateSpeedDialResponse> {
+    return this.create_speed_dial(body);
+  }
+
+  /**
+   * Get a speed dial
+   */
+  public async get_speed_dial(id: string): Promise<GetSpeedDialResponse> {
+    const url = `${this.baseUrl}/api/v3/speed-dials/${id}`;
+    return this.request<GetSpeedDialResponse>("GET", url);
+  }
+
+  public async getSpeedDial(id: string): Promise<GetSpeedDialResponse> {
+    return this.get_speed_dial(id);
+  }
+
+  /**
+   * Update a speed dial
+   */
+  public async update_speed_dial(id: string, body?: UpdateSpeedDialRequest | null): Promise<UpdateSpeedDialResponse> {
+    const url = `${this.baseUrl}/api/v3/speed-dials/${id}`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<UpdateSpeedDialResponse>("PATCH", url, { json: payload });
+  }
+
+  public async updateSpeedDial(id: string, body?: UpdateSpeedDialRequest | null): Promise<UpdateSpeedDialResponse> {
+    return this.update_speed_dial(id, body);
+  }
+
+  /**
+   * Create a customer payment page link
+   */
+  public async create_customer_portal_session(body?: CreateCustomerPortalSessionRequest | null): Promise<CreateCustomerPortalSessionResponse> {
+    const url = `${this.baseUrl}/api/v3/customer_portal_sessions`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<CreateCustomerPortalSessionResponse>("POST", url, { json: payload });
+  }
+
+  public async createCustomerPortalSession(body?: CreateCustomerPortalSessionRequest | null): Promise<CreateCustomerPortalSessionResponse> {
+    return this.create_customer_portal_session(body);
+  }
+
+  /**
+   * Create a deal
+   */
+  public async create_deal(body?: CreateDealRequest | null): Promise<CreateDealResponse> {
+    const url = `${this.baseUrl}/api/v3/deals`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<CreateDealResponse>("POST", url, { json: payload });
+  }
+
+  public async createDeal(body?: CreateDealRequest | null): Promise<CreateDealResponse> {
+    return this.create_deal(body);
+  }
+
+  /**
+   * List a deal's payment schedule
+   */
+  public async get_deal_payment_schedule(deal_id: number | string, params?: GetDealPaymentScheduleParams | null): Promise<GetDealPaymentScheduleResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${deal_id}/payment-schedule`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<GetDealPaymentScheduleResponse>("GET", url, { params: queryParams });
+  }
+
+  public async getDealPaymentSchedule(deal_id: number | string, params?: GetDealPaymentScheduleParams | null): Promise<GetDealPaymentScheduleResponse> {
+    return this.get_deal_payment_schedule(deal_id, params);
+  }
+
+  /**
+   * Update a payment due
+   */
+  public async update_deal_payment_schedule_item(deal_id: number | string, id: number | string, body?: UpdateDealPaymentScheduleItemRequest | null): Promise<UpdateDealPaymentScheduleItemResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${deal_id}/payment-schedule/${id}`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<UpdateDealPaymentScheduleItemResponse>("PATCH", url, { json: payload });
+  }
+
+  public async updateDealPaymentScheduleItem(deal_id: number | string, id: number | string, body?: UpdateDealPaymentScheduleItemRequest | null): Promise<UpdateDealPaymentScheduleItemResponse> {
+    return this.update_deal_payment_schedule_item(deal_id, id, body);
+  }
+
+  /**
+   * Record a payment due as processed
+   */
+  public async fulfill_deal_payment_schedule_item(deal_id: number | string, id: number | string, body?: FulfillDealPaymentScheduleItemRequest | null): Promise<FulfillDealPaymentScheduleItemResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${deal_id}/payment-schedule/${id}/fulfillments`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<FulfillDealPaymentScheduleItemResponse>("POST", url, { json: payload });
+  }
+
+  public async fulfillDealPaymentScheduleItem(deal_id: number | string, id: number | string, body?: FulfillDealPaymentScheduleItemRequest | null): Promise<FulfillDealPaymentScheduleItemResponse> {
+    return this.fulfill_deal_payment_schedule_item(deal_id, id, body);
+  }
+
+  /**
+   * Set the answer for periods before the payment schedule
+   */
+  public async set_deal_payment_schedule_prior_answer(deal_id: number | string, body?: SetDealPaymentSchedulePriorAnswerRequest | null): Promise<SetDealPaymentSchedulePriorAnswerResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${deal_id}/payment-schedule/prior-answer`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<SetDealPaymentSchedulePriorAnswerResponse>("PUT", url, { json: payload });
+  }
+
+  public async setDealPaymentSchedulePriorAnswer(deal_id: number | string, body?: SetDealPaymentSchedulePriorAnswerRequest | null): Promise<SetDealPaymentSchedulePriorAnswerResponse> {
+    return this.set_deal_payment_schedule_prior_answer(deal_id, body);
+  }
+
+  /**
+   * List a deal's payments
+   */
+  public async get_deal_payments(deal_id: number | string, params?: GetDealPaymentsParams | null): Promise<GetDealPaymentsResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${deal_id}/payments`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<GetDealPaymentsResponse>("GET", url, { params: queryParams });
+  }
+
+  public async getDealPayments(deal_id: number | string, params?: GetDealPaymentsParams | null): Promise<GetDealPaymentsResponse> {
+    return this.get_deal_payments(deal_id, params);
+  }
+
+  /**
+   * Record a payment
+   */
+  public async create_deal_payment(deal_id: number | string, body?: CreateDealPaymentRequest | null): Promise<CreateDealPaymentResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${deal_id}/payments`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<CreateDealPaymentResponse>("POST", url, { json: payload });
+  }
+
+  public async createDealPayment(deal_id: number | string, body?: CreateDealPaymentRequest | null): Promise<CreateDealPaymentResponse> {
+    return this.create_deal_payment(deal_id, body);
+  }
+
+  /**
+   * Record a refund
+   */
+  public async refund_deal_payment(deal_id: number | string, id: number | string, body?: RefundDealPaymentRequest | null): Promise<RefundDealPaymentResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${deal_id}/payments/${id}/refunds`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<RefundDealPaymentResponse>("POST", url, { json: payload });
+  }
+
+  public async refundDealPayment(deal_id: number | string, id: number | string, body?: RefundDealPaymentRequest | null): Promise<RefundDealPaymentResponse> {
+    return this.refund_deal_payment(deal_id, id, body);
+  }
+
+  /**
+   * Record a payment as void
+   */
+  public async void_deal_payment(deal_id: number | string, id: number | string, body?: VoidDealPaymentRequest | null): Promise<VoidDealPaymentResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${deal_id}/payments/${id}/void`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<VoidDealPaymentResponse>("POST", url, { json: payload });
+  }
+
+  public async voidDealPayment(deal_id: number | string, id: number | string, body?: VoidDealPaymentRequest | null): Promise<VoidDealPaymentResponse> {
+    return this.void_deal_payment(deal_id, id, body);
+  }
+
+  /**
+   * Record what happens to the service after a refund
+   */
+  public async decide_deal_payment_refund_service(deal_id: number | string, payment_id: number | string, id: number | string, body?: DecideDealPaymentRefundServiceRequest | null): Promise<DecideDealPaymentRefundServiceResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${deal_id}/payments/${payment_id}/refunds/${id}/service`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<DecideDealPaymentRefundServiceResponse>("POST", url, { json: payload });
+  }
+
+  public async decideDealPaymentRefundService(deal_id: number | string, payment_id: number | string, id: number | string, body?: DecideDealPaymentRefundServiceRequest | null): Promise<DecideDealPaymentRefundServiceResponse> {
+    return this.decide_deal_payment_refund_service(deal_id, payment_id, id, body);
+  }
+
+  /**
+   * Update a deal
+   */
+  public async update_deal(id: number | string, body?: UpdateDealRequest | null): Promise<UpdateDealResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${id}`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<UpdateDealResponse>("PATCH", url, { json: payload });
+  }
+
+  public async updateDeal(id: number | string, body?: UpdateDealRequest | null): Promise<UpdateDealResponse> {
+    return this.update_deal(id, body);
+  }
+
+  /**
+   * Update a deal's end
+   */
+  public async update_deal_end(id: number | string, body?: UpdateDealEndRequest | null): Promise<UpdateDealEndResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${id}/end`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<UpdateDealEndResponse>("PATCH", url, { json: payload });
+  }
+
+  public async updateDealEnd(id: number | string, body?: UpdateDealEndRequest | null): Promise<UpdateDealEndResponse> {
+    return this.update_deal_end(id, body);
+  }
+
+  /**
+   * End a deal's subscription
+   */
+  public async end_deal(id: number | string, body?: EndDealRequest | null): Promise<EndDealResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${id}/end`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<EndDealResponse>("POST", url, { json: payload });
+  }
+
+  public async endDeal(id: number | string, body?: EndDealRequest | null): Promise<EndDealResponse> {
+    return this.end_deal(id, body);
+  }
+
+  /**
+   * Remove a deal's end
+   */
+  public async remove_deal_end(id: number | string, body?: RemoveDealEndRequest | null): Promise<RemoveDealEndResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${id}/end/remove`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<RemoveDealEndResponse>("POST", url, { json: payload });
+  }
+
+  public async removeDealEnd(id: number | string, body?: RemoveDealEndRequest | null): Promise<RemoveDealEndResponse> {
+    return this.remove_deal_end(id, body);
+  }
+
+  /**
+   * Set a deal's line items
+   */
+  public async set_deal_line_items(id: number | string, body?: SetDealLineItemsRequest | null): Promise<SetDealLineItemsResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${id}/line-items`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<SetDealLineItemsResponse>("PUT", url, { json: payload });
+  }
+
+  public async setDealLineItems(id: number | string, body?: SetDealLineItemsRequest | null): Promise<SetDealLineItemsResponse> {
+    return this.set_deal_line_items(id, body);
+  }
+
+  /**
+   * Mark a deal as lost
+   */
+  public async mark_deal_lost(id: number | string, body?: MarkDealLostRequest | null): Promise<MarkDealLostResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${id}/lost`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<MarkDealLostResponse>("POST", url, { json: payload });
+  }
+
+  public async markDealLost(id: number | string, body?: MarkDealLostRequest | null): Promise<MarkDealLostResponse> {
+    return this.mark_deal_lost(id, body);
+  }
+
+  /**
+   * Reopen a deal
+   */
+  public async reopen_deal(id: number | string, body?: ReopenDealRequest | null): Promise<ReopenDealResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${id}/reopen`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<ReopenDealResponse>("POST", url, { json: payload });
+  }
+
+  public async reopenDeal(id: number | string, body?: ReopenDealRequest | null): Promise<ReopenDealResponse> {
+    return this.reopen_deal(id, body);
+  }
+
+  /**
+   * Set a deal's stage
+   */
+  public async set_deal_stage(id: number | string, body?: SetDealStageRequest | null): Promise<SetDealStageResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${id}/stage`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<SetDealStageResponse>("POST", url, { json: payload });
+  }
+
+  public async setDealStage(id: number | string, body?: SetDealStageRequest | null): Promise<SetDealStageResponse> {
+    return this.set_deal_stage(id, body);
+  }
+
+  /**
+   * Mark a deal as won
+   */
+  public async mark_deal_won(id: number | string, body?: MarkDealWonRequest | null): Promise<MarkDealWonResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${id}/won`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<MarkDealWonResponse>("POST", url, { json: payload });
+  }
+
+  public async markDealWon(id: number | string, body?: MarkDealWonRequest | null): Promise<MarkDealWonResponse> {
+    return this.mark_deal_won(id, body);
+  }
+
+  /**
+   * List deal custom field definitions
+   */
+  public async get_deal_custom_fields(params?: GetDealCustomFieldsParams | null): Promise<GetDealCustomFieldsResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/custom-fields`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<GetDealCustomFieldsResponse>("GET", url, { params: queryParams });
+  }
+
+  public async getDealCustomFields(params?: GetDealCustomFieldsParams | null): Promise<GetDealCustomFieldsResponse> {
+    return this.get_deal_custom_fields(params);
+  }
+
+  /**
+   * List payments
+   */
+  public async get_payments(params?: GetPaymentsParams | null): Promise<GetPaymentsResponse> {
+    const url = `${this.baseUrl}/api/v3/payments`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<GetPaymentsResponse>("GET", url, { params: queryParams });
+  }
+
+  public async getPayments(params?: GetPaymentsParams | null): Promise<GetPaymentsResponse> {
+    return this.get_payments(params);
+  }
+
+  /**
+   * Record a payment as processed
+   */
+  public async fulfill_payment(id: number | string, body?: FulfillPaymentRequest | null): Promise<FulfillPaymentResponse> {
+    const url = `${this.baseUrl}/api/v3/payments/${id}/fulfillments`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<FulfillPaymentResponse>("POST", url, { json: payload });
+  }
+
+  public async fulfillPayment(id: number | string, body?: FulfillPaymentRequest | null): Promise<FulfillPaymentResponse> {
+    return this.fulfill_payment(id, body);
+  }
+
+  /**
+   * List pipelines
+   */
+  public async get_pipelines(): Promise<GetPipelinesResponse> {
+    const url = `${this.baseUrl}/api/v3/pipelines`;
+    return this.request<GetPipelinesResponse>("GET", url);
+  }
+
+  public async getPipelines(): Promise<GetPipelinesResponse> {
+    return this.get_pipelines();
+  }
+
+  /**
+   * List product categories
+   */
+  public async get_product_categories(params?: GetProductCategoriesParams | null): Promise<GetProductCategoriesResponse> {
+    const url = `${this.baseUrl}/api/v3/product-categories`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<GetProductCategoriesResponse>("GET", url, { params: queryParams });
+  }
+
+  public async getProductCategories(params?: GetProductCategoriesParams | null): Promise<GetProductCategoriesResponse> {
+    return this.get_product_categories(params);
+  }
+
+  /**
+   * List products
+   */
+  public async get_products(params?: GetProductsParams | null): Promise<GetProductsResponse> {
+    const url = `${this.baseUrl}/api/v3/products`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<GetProductsResponse>("GET", url, { params: queryParams });
+  }
+
+  public async getProducts(params?: GetProductsParams | null): Promise<GetProductsResponse> {
+    return this.get_products(params);
+  }
+
+  /**
+   * Get a product
+   */
+  public async get_product(id: number | string): Promise<GetProductResponse> {
+    const url = `${this.baseUrl}/api/v3/products/${id}`;
+    return this.request<GetProductResponse>("GET", url);
+  }
+
+  public async getProduct(id: number | string): Promise<GetProductResponse> {
+    return this.get_product(id);
+  }
+
+  /**
+   * Update a task (PUT alias)
+   */
+  public async replace_task(id: number | string, body?: ReplaceTaskRequest | null): Promise<ReplaceTaskResponse> {
+    const url = `${this.baseUrl}/api/v3/tasks/${id}`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<ReplaceTaskResponse>("PUT", url, { json: payload });
+  }
+
+  public async replaceTask(id: number | string, body?: ReplaceTaskRequest | null): Promise<ReplaceTaskResponse> {
+    return this.replace_task(id, body);
+  }
+
+  /**
+   * List webhook event types
+   */
+  public async get_webhook_event_types(): Promise<GetWebhookEventTypesResponse> {
+    const url = `${this.baseUrl}/api/v3/webhook-event-types`;
+    return this.request<GetWebhookEventTypesResponse>("GET", url);
+  }
+
+  public async getWebhookEventTypes(): Promise<GetWebhookEventTypesResponse> {
+    return this.get_webhook_event_types();
+  }
+
+  /**
+   * List webhooks
+   */
+  public async get_webhooks(): Promise<GetWebhooksResponse> {
+    const url = `${this.baseUrl}/api/v3/webhooks`;
+    return this.request<GetWebhooksResponse>("GET", url);
+  }
+
+  public async getWebhooks(): Promise<GetWebhooksResponse> {
+    return this.get_webhooks();
+  }
+
+  /**
+   * Create a webhook
+   */
+  public async create_webhook(body?: CreateWebhookRequest | null): Promise<CreateWebhookResponse> {
+    const url = `${this.baseUrl}/api/v3/webhooks`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<CreateWebhookResponse>("POST", url, { json: payload });
+  }
+
+  public async createWebhook(body?: CreateWebhookRequest | null): Promise<CreateWebhookResponse> {
+    return this.create_webhook(body);
+  }
+
+  /**
+   * Delete a webhook
+   */
+  public async delete_webhook(id: string): Promise<void> {
+    const url = `${this.baseUrl}/api/v3/webhooks/${id}`;
+    return this.request<void>("DELETE", url);
+  }
+
+  public async deleteWebhook(id: string): Promise<void> {
+    return this.delete_webhook(id);
+  }
+
+  /**
+   * Get a webhook
+   */
+  public async get_webhook(id: string): Promise<GetWebhookResponse> {
+    const url = `${this.baseUrl}/api/v3/webhooks/${id}`;
+    return this.request<GetWebhookResponse>("GET", url);
+  }
+
+  public async getWebhook(id: string): Promise<GetWebhookResponse> {
+    return this.get_webhook(id);
+  }
+
+  /**
+   * Update a webhook
+   */
+  public async update_webhook(id: string, body?: UpdateWebhookRequest | null): Promise<UpdateWebhookResponse> {
+    const url = `${this.baseUrl}/api/v3/webhooks/${id}`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<UpdateWebhookResponse>("PATCH", url, { json: payload });
+  }
+
+  public async updateWebhook(id: string, body?: UpdateWebhookRequest | null): Promise<UpdateWebhookResponse> {
+    return this.update_webhook(id, body);
+  }
+
+  /**
+   * List webhook deliveries
+   */
+  public async get_webhook_deliveries(webhook_id: string, params?: GetWebhookDeliveriesParams | null): Promise<GetWebhookDeliveriesResponse> {
+    const url = `${this.baseUrl}/api/v3/webhooks/${webhook_id}/deliveries`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<GetWebhookDeliveriesResponse>("GET", url, { params: queryParams });
+  }
+
+  public async getWebhookDeliveries(webhook_id: string, params?: GetWebhookDeliveriesParams | null): Promise<GetWebhookDeliveriesResponse> {
+    return this.get_webhook_deliveries(webhook_id, params);
+  }
+
+  /**
+   * Get a webhook delivery
+   */
+  public async get_webhook_delivery(webhook_id: string, delivery_id: number | string): Promise<GetWebhookDeliveryResponse> {
+    const url = `${this.baseUrl}/api/v3/webhooks/${webhook_id}/deliveries/${delivery_id}`;
+    return this.request<GetWebhookDeliveryResponse>("GET", url);
+  }
+
+  public async getWebhookDelivery(webhook_id: string, delivery_id: number | string): Promise<GetWebhookDeliveryResponse> {
+    return this.get_webhook_delivery(webhook_id, delivery_id);
+  }
+
+  /**
+   * Send a webhook delivery again
+   */
+  public async resend_webhook_delivery(webhook_id: string, delivery_id: number | string): Promise<ResendWebhookDeliveryResponse> {
+    const url = `${this.baseUrl}/api/v3/webhooks/${webhook_id}/deliveries/${delivery_id}/resend`;
+    return this.request<ResendWebhookDeliveryResponse>("POST", url);
+  }
+
+  public async resendWebhookDelivery(webhook_id: string, delivery_id: number | string): Promise<ResendWebhookDeliveryResponse> {
+    return this.resend_webhook_delivery(webhook_id, delivery_id);
+  }
+
+  /**
+   * Send a webhook's failed deliveries again
+   */
+  public async resend_failed_webhook_deliveries(webhook_id: string, body?: ResendFailedWebhookDeliveriesRequest | null): Promise<ResendFailedWebhookDeliveriesResponse> {
+    const url = `${this.baseUrl}/api/v3/webhooks/${webhook_id}/resend-failed`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<ResendFailedWebhookDeliveriesResponse>("POST", url, { json: payload });
+  }
+
+  public async resendFailedWebhookDeliveries(webhook_id: string, body?: ResendFailedWebhookDeliveriesRequest | null): Promise<ResendFailedWebhookDeliveriesResponse> {
+    return this.resend_failed_webhook_deliveries(webhook_id, body);
+  }
+
+  /**
+   * Generate a new webhook signing secret
+   */
+  public async rotate_webhook_secret(webhook_id: string): Promise<RotateWebhookSecretResponse> {
+    const url = `${this.baseUrl}/api/v3/webhooks/${webhook_id}/rotate-secret`;
+    return this.request<RotateWebhookSecretResponse>("POST", url);
+  }
+
+  public async rotateWebhookSecret(webhook_id: string): Promise<RotateWebhookSecretResponse> {
+    return this.rotate_webhook_secret(webhook_id);
+  }
+
+  /**
+   * Send a test event to a webhook
+   */
+  public async test_webhook(webhook_id: string): Promise<TestWebhookResponse> {
+    const url = `${this.baseUrl}/api/v3/webhooks/${webhook_id}/test`;
+    return this.request<TestWebhookResponse>("POST", url);
+  }
+
+  public async testWebhook(webhook_id: string): Promise<TestWebhookResponse> {
+    return this.test_webhook(webhook_id);
   }
 
 }

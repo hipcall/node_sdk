@@ -98,18 +98,19 @@ try {
 
 ## Supported Modules & Roadmap
 
-- [x] Task (`getTasks`, `createTask`, `getTask`, `updateTask`, comments & tags)
-- [x] Phone system - call (`getCalls`, `getCall`, `callAndBridge`, `createCallCard`, `getCallCards`, comments, tags & dispositions)
-- [x] Phone system - extensions (`getExtensions`, `getExtension`, `callExtension`)
-- [x] Phone system - greetings (`getGreetings`, `getGreeting`)
-- [x] Phone system - numbers (`getNumbers`, `getNumber`)
-- [x] Phone system - teams (`getTeams`, `getTeam`)
-- [x] Phone system - users (`getUsers`, `getUser`, `updateUser`, `getUserTodayStats`)
-- [x] Phone system - voicemails (`getVoicemails`, `getVoicemail`)
-- [x] Contact centre (`getContacts`, `createContact`, `getCompanies`, `createCompany`, `lookupByPhone`, `lookupByEmail`, consents, custom fields)
-- [x] Inbox (`getInboxes`, `getConversations`, `sendTextMessage`, `sendTemplateMessage`)
-- [x] Sales (`getDeals`, `getDeal`, `getDealComments`, `createDealComment`)
-- [x] Account (`getProfile`, `getProfileTodayStats`, `createSipToken`, mobile devices & push tokens)
+Covers all **198** Hipcall REST API v3 endpoints (100% OpenAPI coverage):
+
+- [x] Task (`getTasks`, `createTask`, `getTask`, `updateTask`, `replaceTask`, comments & tags)
+- [x] Phone system - calls (`getCalls`, `getCall`, `callAndBridge`, `createAnnouncementCall`, `getCallDeal`, `setCallDeal`, `createCallCard`, `getCallCards`, comments, tags & dispositions)
+- [x] Phone system - extensions, SIP connections & speed dials (`getExtensions`, `callExtension`, `getSipConnections`, `createSipConnection`, `resetSipConnectionPassword`, `getSpeedDials`, `createSpeedDial`)
+- [x] Phone system - greetings, numbers, teams, users & voicemails (`getGreetings`, `getNumbers`, `getNumberOfferings`, `getTeams`, `getUsers`, `updateUser`, `replaceUser`, `getVoicemails`)
+- [x] Contact centre (`getContacts`, `createContact`, `replaceContact`, `getCompanies`, `createCompany`, `replaceCompany`, `lookupByPhone`, `lookupByEmail`, `lookupByLinkedin`, `lookupByWebsite`, consents & custom fields)
+- [x] Inbox (`getInboxes`, `replaceInbox`, `getConversations`, `replaceConversation`, `sendTextMessage`, `sendTemplateMessage`)
+- [x] Sales (`getDeals`, `createDeal`, `updateDeal`, `setDealStage`, `markDealWon`, `markDealLost`, `reopenDeal`, `setDealLineItems`, `endDeal`, `getDealPayments`, `createDealPayment`, `refundDealPayment`, `voidDealPayment`, `getDealPaymentSchedule`, `getPayments`, `getPipelines`, `getProducts`, `getProductCategories`, `createCustomerPortalSession`)
+- [x] Webhooks (`getWebhooks`, `createWebhook`, `updateWebhook`, `deleteWebhook`, `rotateWebhookSecret`, `testWebhook`, `getWebhookDeliveries`, `resendWebhookDelivery`, `resendFailedWebhookDeliveries`, `getWebhookEventTypes`)
+- [x] Activities (`createActivity`, `getMyActivities`, `getMyActivitiesLastSeen`, `setMyActivitiesLastSeen`, `getActivityTypes`, `getContactActivities`, `getCompanyActivities`, `getDealActivities`)
+- [x] Knowledge base & Media (`getContents`, `getContentCategories`, `createContentCategory`, `reorderContentCategories`, `getContentArticles`, `createContentArticle`, `upsertContentArticleByKey`, `publishArticle`, working copies, submissions, `getMediaList`, `uploadMedia`, `getMedia`, `getMediaUsages`)
+- [x] Account & App Installations (`getProfile`, `getProfileTodayStats`, `createSipToken`, `getBrands`, `getBrand`, `updateAppInstallationSettings`, mobile devices & push tokens)
 
 ## Development
 

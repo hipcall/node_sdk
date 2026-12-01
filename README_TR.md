@@ -98,18 +98,19 @@ try {
 
 ## Desteklenen Modüller
 
-- [x] Görevler (`getTasks`, `createTask`, `getTask`, `updateTask`, yorumlar ve etiketler)
-- [x] Telefon sistemi - çağrılar (`getCalls`, `getCall`, `callAndBridge`, `createCallCard`, `getCallCards`, yorumlar, etiketler ve çağrı sonuçları)
-- [x] Telefon sistemi - dahililer (`getExtensions`, `getExtension`, `callExtension`)
-- [x] Telefon sistemi - karşılama anonsları (`getGreetings`, `getGreeting`)
-- [x] Telefon sistemi - numaralar (`getNumbers`, `getNumber`)
-- [x] Telefon sistemi - takımlar (`getTeams`, `getTeam`)
-- [x] Telefon sistemi - kullanıcılar (`getUsers`, `getUser`, `updateUser`, `getUserTodayStats`)
-- [x] Telefon sistemi - sesli mesajlar (`getVoicemails`, `getVoicemail`)
-- [x] Çağrı merkezi & Rehber (`getContacts`, `createContact`, `getCompanies`, `createCompany`, `lookupByPhone`, `lookupByEmail`, izinler ve özel alanlar)
-- [x] Gelen kutusu (`getInboxes`, `getConversations`, `sendTextMessage`, `sendTemplateMessage`)
-- [x] Satış / Fırsatlar (`getDeals`, `getDeal`, `getDealComments`, `createDealComment`)
-- [x] Hesap & Profil (`getProfile`, `getProfileTodayStats`, `createSipToken`, mobil cihazlar ve bildirim anahtarları)
+Hipcall REST API v3'teki **198** uç noktanın tamamını (%100 OpenAPI uyumlu) kapsar:
+
+- [x] Görevler (`getTasks`, `createTask`, `getTask`, `updateTask`, `replaceTask`, yorumlar ve etiketler)
+- [x] Telefon sistemi - çağrılar (`getCalls`, `getCall`, `callAndBridge`, `createAnnouncementCall`, `getCallDeal`, `setCallDeal`, `createCallCard`, `getCallCards`, yorumlar, etiketler ve çağrı sonuçları)
+- [x] Telefon sistemi - dahililer, SIP bağlantıları ve hızlı aramalar (`getExtensions`, `callExtension`, `getSipConnections`, `createSipConnection`, `resetSipConnectionPassword`, `getSpeedDials`, `createSpeedDial`)
+- [x] Telefon sistemi - karşılama anonsları, numaralar, takımlar, kullanıcılar ve sesli mesajlar (`getGreetings`, `getNumbers`, `getNumberOfferings`, `getTeams`, `getUsers`, `updateUser`, `replaceUser`, `getVoicemails`)
+- [x] Çağrı merkezi & Rehber (`getContacts`, `createContact`, `replaceContact`, `getCompanies`, `createCompany`, `replaceCompany`, `lookupByPhone`, `lookupByEmail`, `lookupByLinkedin`, `lookupByWebsite`, izinler ve özel alanlar)
+- [x] Gelen kutusu (`getInboxes`, `replaceInbox`, `getConversations`, `replaceConversation`, `sendTextMessage`, `sendTemplateMessage`)
+- [x] Satış & Ödemeler (`getDeals`, `createDeal`, `updateDeal`, `setDealStage`, `markDealWon`, `markDealLost`, `reopenDeal`, `setDealLineItems`, `endDeal`, `getDealPayments`, `createDealPayment`, `refundDealPayment`, `voidDealPayment`, `getDealPaymentSchedule`, `getPayments`, `getPipelines`, `getProducts`, `getProductCategories`, `createCustomerPortalSession`)
+- [x] Webhook'lar (`getWebhooks`, `createWebhook`, `updateWebhook`, `deleteWebhook`, `rotateWebhookSecret`, `testWebhook`, `getWebhookDeliveries`, `resendWebhookDelivery`, `resendFailedWebhookDeliveries`, `getWebhookEventTypes`)
+- [x] Aktiviteler (`createActivity`, `getMyActivities`, `getMyActivitiesLastSeen`, `setMyActivitiesLastSeen`, `getActivityTypes`, `getContactActivities`, `getCompanyActivities`, `getDealActivities`)
+- [x] Bilgi bankası ve Medya (`getContents`, `getContentCategories`, `createContentCategory`, `reorderContentCategories`, `getContentArticles`, `createContentArticle`, `upsertContentArticleByKey`, `publishArticle`, çalışma kopyaları, inceleme gönderimleri, `getMediaList`, `uploadMedia`, `getMedia`, `getMediaUsages`)
+- [x] Hesap, Markalar ve Uygulama Kurulumları (`getProfile`, `getProfileTodayStats`, `createSipToken`, `getBrands`, `getBrand`, `updateAppInstallationSettings`, mobil cihazlar ve bildirim anahtarları)
 
 ## Geliştirme ve Test
 
