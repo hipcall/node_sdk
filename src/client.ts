@@ -252,6 +252,38 @@ import type {
   UpsertContentArticleByKeyResponse,
   VoidDealPaymentRequest,
   VoidDealPaymentResponse,
+  CancelDealLineItemEarlyEndRequest,
+  CancelDealLineItemEarlyEndResponse,
+  CreateIdeaAnnouncementRequest,
+  CreateIdeaAnnouncementResponse,
+  CreateIdeaCommentRequest,
+  CreateIdeaCommentResponse,
+  CreateIdeaRequest,
+  CreateIdeaResponse,
+  EndDealLineItemEarlyRequest,
+  EndDealLineItemEarlyResponse,
+  GetIdeaAnnouncementsParams,
+  GetIdeaAnnouncementsResponse,
+  GetIdeaResponse,
+  GetIdeasParams,
+  GetIdeasResponse,
+  LinkIdeaTicketRequest,
+  LinkIdeaTicketResponse,
+  MergeIdeaRequest,
+  MergeIdeaResponse,
+  PublishIdeaAnnouncementRequest,
+  PublishIdeaAnnouncementResponse,
+  SetDealAutomaticActionsRequest,
+  SetDealAutomaticActionsResponse,
+  SetDealPaymentTermsRequest,
+  SetDealPaymentTermsResponse,
+  SetIdeaStatusRequest,
+  SetIdeaStatusResponse,
+  UnlinkIdeaTicketResponse,
+  UpdateIdeaRequest,
+  UpdateIdeaResponse,
+  VoteIdeaRequest,
+  VoteIdeaResponse,
 } from "./models.js";
 
 export interface HipcallClientOptions {
@@ -2957,6 +2989,230 @@ export class Client extends HipcallBaseClient {
 
   public async testWebhook(webhook_id: string): Promise<TestWebhookResponse> {
     return this.test_webhook(webhook_id);
+  }
+
+
+  // =========================================================================
+  // Feedback & Extended Sales Endpoints (+17 endpoints -> 215 total)
+  // =========================================================================
+
+  /**
+   * List announcements
+   */
+  public async get_idea_announcements(params?: GetIdeaAnnouncementsParams | null): Promise<GetIdeaAnnouncementsResponse> {
+    const url = `${this.baseUrl}/api/v3/idea-announcements`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<GetIdeaAnnouncementsResponse>("GET", url, { params: queryParams });
+  }
+
+  public async getIdeaAnnouncements(params?: GetIdeaAnnouncementsParams | null): Promise<GetIdeaAnnouncementsResponse> {
+    return this.get_idea_announcements(params);
+  }
+
+  /**
+   * Create an announcement
+   */
+  public async create_idea_announcement(body?: CreateIdeaAnnouncementRequest | null): Promise<CreateIdeaAnnouncementResponse> {
+    const url = `${this.baseUrl}/api/v3/idea-announcements`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<CreateIdeaAnnouncementResponse>("POST", url, { json: payload });
+  }
+
+  public async createIdeaAnnouncement(body?: CreateIdeaAnnouncementRequest | null): Promise<CreateIdeaAnnouncementResponse> {
+    return this.create_idea_announcement(body);
+  }
+
+  /**
+   * Publish an announcement
+   */
+  public async publish_idea_announcement(id: number | string, body?: PublishIdeaAnnouncementRequest | null): Promise<PublishIdeaAnnouncementResponse> {
+    const url = `${this.baseUrl}/api/v3/idea-announcements/${id}/publish`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<PublishIdeaAnnouncementResponse>("POST", url, { json: payload });
+  }
+
+  public async publishIdeaAnnouncement(id: number | string, body?: PublishIdeaAnnouncementRequest | null): Promise<PublishIdeaAnnouncementResponse> {
+    return this.publish_idea_announcement(id, body);
+  }
+
+  /**
+   * List ideas
+   */
+  public async get_ideas(params?: GetIdeasParams | null): Promise<GetIdeasResponse> {
+    const url = `${this.baseUrl}/api/v3/ideas`;
+    const queryParams = params ? HipcallBaseClient.buildParams(params) : undefined;
+    return this.request<GetIdeasResponse>("GET", url, { params: queryParams });
+  }
+
+  public async getIdeas(params?: GetIdeasParams | null): Promise<GetIdeasResponse> {
+    return this.get_ideas(params);
+  }
+
+  /**
+   * Create an idea
+   */
+  public async create_idea(body?: CreateIdeaRequest | null): Promise<CreateIdeaResponse> {
+    const url = `${this.baseUrl}/api/v3/ideas`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<CreateIdeaResponse>("POST", url, { json: payload });
+  }
+
+  public async createIdea(body?: CreateIdeaRequest | null): Promise<CreateIdeaResponse> {
+    return this.create_idea(body);
+  }
+
+  /**
+   * Get an idea
+   */
+  public async get_idea(id: number | string): Promise<GetIdeaResponse> {
+    const url = `${this.baseUrl}/api/v3/ideas/${id}`;
+    return this.request<GetIdeaResponse>("GET", url);
+  }
+
+  public async getIdea(id: number | string): Promise<GetIdeaResponse> {
+    return this.get_idea(id);
+  }
+
+  /**
+   * Update an idea
+   */
+  public async update_idea(id: number | string, body?: UpdateIdeaRequest | null): Promise<UpdateIdeaResponse> {
+    const url = `${this.baseUrl}/api/v3/ideas/${id}`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<UpdateIdeaResponse>("PATCH", url, { json: payload });
+  }
+
+  public async updateIdea(id: number | string, body?: UpdateIdeaRequest | null): Promise<UpdateIdeaResponse> {
+    return this.update_idea(id, body);
+  }
+
+  /**
+   * Add a comment to an idea
+   */
+  public async create_idea_comment(id: number | string, body?: CreateIdeaCommentRequest | null): Promise<CreateIdeaCommentResponse> {
+    const url = `${this.baseUrl}/api/v3/ideas/${id}/comments`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<CreateIdeaCommentResponse>("POST", url, { json: payload });
+  }
+
+  public async createIdeaComment(id: number | string, body?: CreateIdeaCommentRequest | null): Promise<CreateIdeaCommentResponse> {
+    return this.create_idea_comment(id, body);
+  }
+
+  /**
+   * Mark an idea as a duplicate
+   */
+  public async merge_idea(id: number | string, body?: MergeIdeaRequest | null): Promise<MergeIdeaResponse> {
+    const url = `${this.baseUrl}/api/v3/ideas/${id}/merge`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<MergeIdeaResponse>("POST", url, { json: payload });
+  }
+
+  public async mergeIdea(id: number | string, body?: MergeIdeaRequest | null): Promise<MergeIdeaResponse> {
+    return this.merge_idea(id, body);
+  }
+
+  /**
+   * Set an idea's status
+   */
+  public async set_idea_status(id: number | string, body?: SetIdeaStatusRequest | null): Promise<SetIdeaStatusResponse> {
+    const url = `${this.baseUrl}/api/v3/ideas/${id}/status`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<SetIdeaStatusResponse>("POST", url, { json: payload });
+  }
+
+  public async setIdeaStatus(id: number | string, body?: SetIdeaStatusRequest | null): Promise<SetIdeaStatusResponse> {
+    return this.set_idea_status(id, body);
+  }
+
+  /**
+   * Add a ticket link to an idea
+   */
+  public async link_idea_ticket(id: number | string, body?: LinkIdeaTicketRequest | null): Promise<LinkIdeaTicketResponse> {
+    const url = `${this.baseUrl}/api/v3/ideas/${id}/tickets`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<LinkIdeaTicketResponse>("POST", url, { json: payload });
+  }
+
+  public async linkIdeaTicket(id: number | string, body?: LinkIdeaTicketRequest | null): Promise<LinkIdeaTicketResponse> {
+    return this.link_idea_ticket(id, body);
+  }
+
+  /**
+   * Remove a ticket link from an idea
+   */
+  public async unlink_idea_ticket(id: number | string, ticket_id: number | string): Promise<UnlinkIdeaTicketResponse> {
+    const url = `${this.baseUrl}/api/v3/ideas/${id}/tickets/${ticket_id}`;
+    return this.request<UnlinkIdeaTicketResponse>("DELETE", url);
+  }
+
+  public async unlinkIdeaTicket(id: number | string, ticket_id: number | string): Promise<UnlinkIdeaTicketResponse> {
+    return this.unlink_idea_ticket(id, ticket_id);
+  }
+
+  /**
+   * Add a vote to an idea
+   */
+  public async vote_idea(id: number | string, body?: VoteIdeaRequest | null): Promise<VoteIdeaResponse> {
+    const url = `${this.baseUrl}/api/v3/ideas/${id}/votes`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<VoteIdeaResponse>("POST", url, { json: payload });
+  }
+
+  public async voteIdea(id: number | string, body?: VoteIdeaRequest | null): Promise<VoteIdeaResponse> {
+    return this.vote_idea(id, body);
+  }
+
+  /**
+   * Set a deal's automatic actions
+   */
+  public async set_deal_automatic_actions(deal_id: number | string, body?: SetDealAutomaticActionsRequest | null): Promise<SetDealAutomaticActionsResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${deal_id}/automatic-actions`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<SetDealAutomaticActionsResponse>("PUT", url, { json: payload });
+  }
+
+  public async setDealAutomaticActions(deal_id: number | string, body?: SetDealAutomaticActionsRequest | null): Promise<SetDealAutomaticActionsResponse> {
+    return this.set_deal_automatic_actions(deal_id, body);
+  }
+
+  /**
+   * Set a deal's payment terms
+   */
+  public async set_deal_payment_terms(deal_id: number | string, body?: SetDealPaymentTermsRequest | null): Promise<SetDealPaymentTermsResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${deal_id}/payment-terms`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<SetDealPaymentTermsResponse>("PUT", url, { json: payload });
+  }
+
+  public async setDealPaymentTerms(deal_id: number | string, body?: SetDealPaymentTermsRequest | null): Promise<SetDealPaymentTermsResponse> {
+    return this.set_deal_payment_terms(deal_id, body);
+  }
+
+  /**
+   * End a deal line early
+   */
+  public async end_deal_line_item_early(id: number | string, line_id: number | string, body?: EndDealLineItemEarlyRequest | null): Promise<EndDealLineItemEarlyResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${id}/line-items/${line_id}/end-early`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<EndDealLineItemEarlyResponse>("POST", url, { json: payload });
+  }
+
+  public async endDealLineItemEarly(id: number | string, line_id: number | string, body?: EndDealLineItemEarlyRequest | null): Promise<EndDealLineItemEarlyResponse> {
+    return this.end_deal_line_item_early(id, line_id, body);
+  }
+
+  /**
+   * Remove a deal line's early end
+   */
+  public async cancel_deal_line_item_early_end(id: number | string, line_id: number | string, body?: CancelDealLineItemEarlyEndRequest | null): Promise<CancelDealLineItemEarlyEndResponse> {
+    const url = `${this.baseUrl}/api/v3/deals/${id}/line-items/${line_id}/end-early/cancel`;
+    const payload = body ? HipcallBaseClient.cleanBody(body) : {};
+    return this.request<CancelDealLineItemEarlyEndResponse>("POST", url, { json: payload });
+  }
+
+  public async cancelDealLineItemEarlyEnd(id: number | string, line_id: number | string, body?: CancelDealLineItemEarlyEndRequest | null): Promise<CancelDealLineItemEarlyEndResponse> {
+    return this.cancel_deal_line_item_early_end(id, line_id, body);
   }
 
 }

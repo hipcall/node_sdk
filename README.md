@@ -98,7 +98,7 @@ try {
 
 ## Supported Modules & Roadmap
 
-Covers all **198** Hipcall REST API v3 endpoints (100% OpenAPI coverage):
+Covers all **215** Hipcall REST API v3 endpoints (100% OpenAPI coverage):
 
 - [x] Task (`getTasks`, `createTask`, `getTask`, `updateTask`, `replaceTask`, comments & tags)
 - [x] Phone system - calls (`getCalls`, `getCall`, `callAndBridge`, `createAnnouncementCall`, `getCallDeal`, `setCallDeal`, `createCallCard`, `getCallCards`, comments, tags & dispositions)
@@ -106,7 +106,8 @@ Covers all **198** Hipcall REST API v3 endpoints (100% OpenAPI coverage):
 - [x] Phone system - greetings, numbers, teams, users & voicemails (`getGreetings`, `getNumbers`, `getNumberOfferings`, `getTeams`, `getUsers`, `updateUser`, `replaceUser`, `getVoicemails`)
 - [x] Contact centre (`getContacts`, `createContact`, `replaceContact`, `getCompanies`, `createCompany`, `replaceCompany`, `lookupByPhone`, `lookupByEmail`, `lookupByLinkedin`, `lookupByWebsite`, consents & custom fields)
 - [x] Inbox (`getInboxes`, `replaceInbox`, `getConversations`, `replaceConversation`, `sendTextMessage`, `sendTemplateMessage`)
-- [x] Sales (`getDeals`, `createDeal`, `updateDeal`, `setDealStage`, `markDealWon`, `markDealLost`, `reopenDeal`, `setDealLineItems`, `endDeal`, `getDealPayments`, `createDealPayment`, `refundDealPayment`, `voidDealPayment`, `getDealPaymentSchedule`, `getPayments`, `getPipelines`, `getProducts`, `getProductCategories`, `createCustomerPortalSession`)
+- [x] Sales (`getDeals`, `createDeal`, `updateDeal`, `setDealStage`, `markDealWon`, `markDealLost`, `reopenDeal`, `setDealLineItems`, `endDealLineItemEarly`, `cancelDealLineItemEarlyEnd`, `setDealPaymentTerms`, `setDealAutomaticActions`, `endDeal`, `getDealPayments`, `createDealPayment`, `refundDealPayment`, `voidDealPayment`, `getDealPaymentSchedule`, `getPayments`, `getPipelines`, `getProducts`, `getProductCategories`, `createCustomerPortalSession`)
+- [x] Feedback (`getIdeas`, `createIdea`, `getIdea`, `updateIdea`, `voteIdea`, `createIdeaComment`, `setIdeaStatus`, `mergeIdea`, `linkIdeaTicket`, `unlinkIdeaTicket`, `getIdeaAnnouncements`, `createIdeaAnnouncement`, `publishIdeaAnnouncement`)
 - [x] Webhooks (`getWebhooks`, `createWebhook`, `updateWebhook`, `deleteWebhook`, `rotateWebhookSecret`, `testWebhook`, `getWebhookDeliveries`, `resendWebhookDelivery`, `resendFailedWebhookDeliveries`, `getWebhookEventTypes`)
 - [x] Activities (`createActivity`, `getMyActivities`, `getMyActivitiesLastSeen`, `setMyActivitiesLastSeen`, `getActivityTypes`, `getContactActivities`, `getCompanyActivities`, `getDealActivities`)
 - [x] Knowledge base & Media (`getContents`, `getContentCategories`, `createContentCategory`, `reorderContentCategories`, `getContentArticles`, `createContentArticle`, `upsertContentArticleByKey`, `publishArticle`, working copies, submissions, `getMediaList`, `uploadMedia`, `getMedia`, `getMediaUsages`)

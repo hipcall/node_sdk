@@ -2137,3 +2137,202 @@ export interface TestWebhookResponse {
   data?: Record<string, any> | null;
   [key: string]: any;
 }
+
+// =========================================================================
+// Feedback & Extended Sales Models (+17 endpoints)
+// =========================================================================
+
+export interface GetIdeaAnnouncementsParams {
+  limit?: number | null;
+  offset?: number | null;
+  [key: string]: any;
+}
+
+export interface GetIdeaAnnouncementsResponse {
+  data?: Record<string, any>[] | null;
+  meta?: { count?: number; limit?: number; offset?: number } | null;
+  [key: string]: any;
+}
+
+export interface CreateIdeaAnnouncementRequest {
+  body?: string | null;
+  idea_ids?: number[] | null;
+  title?: string | null;
+  [key: string]: any;
+}
+
+export interface CreateIdeaAnnouncementResponse {
+  data?: Record<string, any> | null;
+  meta?: { recipients?: number } | null;
+  [key: string]: any;
+}
+
+export interface PublishIdeaAnnouncementRequest {
+  send_emails?: boolean | null;
+  [key: string]: any;
+}
+
+export interface PublishIdeaAnnouncementResponse {
+  data?: Record<string, any> | null;
+  meta?: { recipients?: number } | null;
+  [key: string]: any;
+}
+
+export interface GetIdeasParams {
+  limit?: number | null;
+  offset?: number | null;
+  q?: string | null;
+  type?: string | null;
+  status?: string | null;
+  topic_id?: number | null;
+  sort?: string | null;
+  [key: string]: any;
+}
+
+export interface GetIdeasResponse {
+  data?: Record<string, any>[] | null;
+  meta?: { count?: number; limit?: number; offset?: number } | null;
+  [key: string]: any;
+}
+
+export interface CreateIdeaRequest {
+  body?: string | null;
+  contact_id?: number | null;
+  title?: string | null;
+  topic_id?: number | null;
+  type?: string | null;
+  [key: string]: any;
+}
+
+export interface CreateIdeaResponse {
+  data?: Record<string, any> | null;
+  [key: string]: any;
+}
+
+export interface GetIdeaResponse {
+  data?: Record<string, any> | null;
+  [key: string]: any;
+}
+
+export interface UpdateIdeaRequest {
+  body?: string | null;
+  issue_url?: string | null;
+  owner_user_id?: number | null;
+  title?: string | null;
+  topic_id?: number | null;
+  type?: string | null;
+  visibility?: string | null;
+  [key: string]: any;
+}
+
+export interface UpdateIdeaResponse {
+  data?: Record<string, any> | null;
+  [key: string]: any;
+}
+
+export interface CreateIdeaCommentRequest {
+  body?: string | null;
+  internal?: boolean | null;
+  official?: boolean | null;
+  [key: string]: any;
+}
+
+export interface CreateIdeaCommentResponse {
+  data?: { body?: string; id?: number; idea_id?: number; inserted_at?: string; internal?: boolean; official?: boolean } | null;
+  [key: string]: any;
+}
+
+export interface MergeIdeaRequest {
+  target_id?: number | null;
+  [key: string]: any;
+}
+
+export interface MergeIdeaResponse {
+  data?: Record<string, any> | null;
+  [key: string]: any;
+}
+
+export interface SetIdeaStatusRequest {
+  message?: string | null;
+  notify_followers?: boolean | null;
+  status?: string | null;
+  [key: string]: any;
+}
+
+export interface SetIdeaStatusResponse {
+  data?: Record<string, any> | null;
+  [key: string]: any;
+}
+
+export interface LinkIdeaTicketRequest {
+  ticket_id?: number | null;
+  [key: string]: any;
+}
+
+export interface LinkIdeaTicketResponse {
+  data?: Record<string, any> | null;
+  [key: string]: any;
+}
+
+export interface UnlinkIdeaTicketResponse {
+  data?: Record<string, any> | null;
+  [key: string]: any;
+}
+
+export interface VoteIdeaRequest {
+  contact_id?: number | null;
+  [key: string]: any;
+}
+
+export interface VoteIdeaResponse {
+  data?: Record<string, any> | null;
+  [key: string]: any;
+}
+
+export interface SetDealAutomaticActionsRequest {
+  enabled?: boolean | null;
+  lock_reason?: string | null;
+  reason?: string | null;
+  [key: string]: any;
+}
+
+export interface SetDealAutomaticActionsResponse {
+  data?: { automatic_actions?: Record<string, any>; payment_terms?: Record<string, any> } | null;
+  [key: string]: any;
+}
+
+export interface SetDealPaymentTermsRequest {
+  last_day?: { day?: number; days?: number; mode: string } | null;
+  lock_reason?: string | null;
+  note?: string | null;
+  request?: { days: number; mode: string } | null;
+  [key: string]: any;
+}
+
+export interface SetDealPaymentTermsResponse {
+  data?: { automatic_actions?: Record<string, any>; payment_terms?: Record<string, any> } | null;
+  [key: string]: any;
+}
+
+export interface EndDealLineItemEarlyRequest {
+  difference_behavior?: string | null;
+  ended_on?: string | null;
+  lock_reason?: string | null;
+  reason?: string | null;
+  [key: string]: any;
+}
+
+export interface EndDealLineItemEarlyResponse {
+  data?: any | null;
+  [key: string]: any;
+}
+
+export interface CancelDealLineItemEarlyEndRequest {
+  lock_reason?: string | null;
+  [key: string]: any;
+}
+
+export interface CancelDealLineItemEarlyEndResponse {
+  data?: any | null;
+  [key: string]: any;
+}

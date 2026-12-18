@@ -98,7 +98,7 @@ try {
 
 ## Desteklenen Modüller
 
-Hipcall REST API v3'teki **198** uç noktanın tamamını (%100 OpenAPI uyumlu) kapsar:
+Hipcall REST API v3'teki **215** uç noktanın tamamını (%100 OpenAPI uyumlu) kapsar:
 
 - [x] Görevler (`getTasks`, `createTask`, `getTask`, `updateTask`, `replaceTask`, yorumlar ve etiketler)
 - [x] Telefon sistemi - çağrılar (`getCalls`, `getCall`, `callAndBridge`, `createAnnouncementCall`, `getCallDeal`, `setCallDeal`, `createCallCard`, `getCallCards`, yorumlar, etiketler ve çağrı sonuçları)
@@ -106,7 +106,8 @@ Hipcall REST API v3'teki **198** uç noktanın tamamını (%100 OpenAPI uyumlu) 
 - [x] Telefon sistemi - karşılama anonsları, numaralar, takımlar, kullanıcılar ve sesli mesajlar (`getGreetings`, `getNumbers`, `getNumberOfferings`, `getTeams`, `getUsers`, `updateUser`, `replaceUser`, `getVoicemails`)
 - [x] Çağrı merkezi & Rehber (`getContacts`, `createContact`, `replaceContact`, `getCompanies`, `createCompany`, `replaceCompany`, `lookupByPhone`, `lookupByEmail`, `lookupByLinkedin`, `lookupByWebsite`, izinler ve özel alanlar)
 - [x] Gelen kutusu (`getInboxes`, `replaceInbox`, `getConversations`, `replaceConversation`, `sendTextMessage`, `sendTemplateMessage`)
-- [x] Satış & Ödemeler (`getDeals`, `createDeal`, `updateDeal`, `setDealStage`, `markDealWon`, `markDealLost`, `reopenDeal`, `setDealLineItems`, `endDeal`, `getDealPayments`, `createDealPayment`, `refundDealPayment`, `voidDealPayment`, `getDealPaymentSchedule`, `getPayments`, `getPipelines`, `getProducts`, `getProductCategories`, `createCustomerPortalSession`)
+- [x] Satış & Ödemeler (`getDeals`, `createDeal`, `updateDeal`, `setDealStage`, `markDealWon`, `markDealLost`, `reopenDeal`, `setDealLineItems`, `endDealLineItemEarly`, `cancelDealLineItemEarlyEnd`, `setDealPaymentTerms`, `setDealAutomaticActions`, `endDeal`, `getDealPayments`, `createDealPayment`, `refundDealPayment`, `voidDealPayment`, `getDealPaymentSchedule`, `getPayments`, `getPipelines`, `getProducts`, `getProductCategories`, `createCustomerPortalSession`)
+- [x] Geri Bildirim / Fikirler (`getIdeas`, `createIdea`, `getIdea`, `updateIdea`, `voteIdea`, `createIdeaComment`, `setIdeaStatus`, `mergeIdea`, `linkIdeaTicket`, `unlinkIdeaTicket`, `getIdeaAnnouncements`, `createIdeaAnnouncement`, `publishIdeaAnnouncement`)
 - [x] Webhook'lar (`getWebhooks`, `createWebhook`, `updateWebhook`, `deleteWebhook`, `rotateWebhookSecret`, `testWebhook`, `getWebhookDeliveries`, `resendWebhookDelivery`, `resendFailedWebhookDeliveries`, `getWebhookEventTypes`)
 - [x] Aktiviteler (`createActivity`, `getMyActivities`, `getMyActivitiesLastSeen`, `setMyActivitiesLastSeen`, `getActivityTypes`, `getContactActivities`, `getCompanyActivities`, `getDealActivities`)
 - [x] Bilgi bankası ve Medya (`getContents`, `getContentCategories`, `createContentCategory`, `reorderContentCategories`, `getContentArticles`, `createContentArticle`, `upsertContentArticleByKey`, `publishArticle`, çalışma kopyaları, inceleme gönderimleri, `getMediaList`, `uploadMedia`, `getMedia`, `getMediaUsages`)
