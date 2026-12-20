@@ -46,9 +46,11 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit",
     "test": "npm run build && node --test tests/endpoints.test.mjs",
+    "test:coverage": "npm run build && c8 --reporter=cobertura --reporter=text --include=dist/** node --test tests/endpoints.test.mjs",
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
+    "c8": "^12.0.0",
     "typescript": "^5.6.3"
   }
 }
