@@ -126,9 +126,23 @@ npm run build
 npm test
 ```
 
-## Dokümantasyon ve Kaynaklar
+## Tüm Hipcall Kütüphaneleri (All Hipcall Libraries)
 
-- [Hipcall Geliştirici Portalı](https://developers.hipcall.com.tr/) — Resmi rehberler, API referansları ve entegrasyon dokümantasyonu.
+- [HipcallNodeSdk](https://github.com/hipcall/node_sdk) - TypeScript/Node.js için resmi Hipcall API SDK'sı.
+- [HipcallNodeWebrtcSdk](https://github.com/hipcall/node_webrtc_sdk) - JavaScript/TypeScript için resmi Hipcall WebRTC & SIP SDK'sı.
+- [HipcallPythonSdk](https://github.com/hipcall/python_sdk) - Python için resmi Hipcall API SDK'sı.
+- [HipcallDotnetSdk](https://github.com/Fabsava/hipcall-sdk-dotnet) - C# / .NET için Hipcall API v3 SDK'sı.
+- [HipcallSdk](https://github.com/hipcall/elixir_sdk) - Elixir için resmi Hipcall API SDK'sı.
+- [HipcallRubySdk](https://github.com/hipcall/ruby-sdk) - Ruby için resmi Hipcall API SDK'sı.
+- [HipcallPhpSdk](https://github.com/hipcall/php_sdk) - PHP için resmi Hipcall API SDK'sı.
+
+## Dokümantasyon ve MCP
+
+- **Hipcall Developers Knowledgebase (EN):** [https://developers.hipcall.com](https://developers.hipcall.com)
+- **Hipcall Developers Knowledgebase (TR):** [https://developers.hipcall.com.tr](https://developers.hipcall.com.tr)
+- **Bilgi Bankasını MCP ile Yapay Zekaya Bağlayın (Claude, ChatGPT, Cursor, VS Code vb.):**
+  - **EN Rehberi:** [https://developers.hipcall.com/kb-mcp](https://developers.hipcall.com/kb-mcp) (MCP URL: `https://developers.hipcall.com/mcp`)
+  - **TR Rehberi:** [https://developers.hipcall.com.tr/kb-mcp](https://developers.hipcall.com.tr/kb-mcp) (MCP URL: `https://developers.hipcall.com.tr/mcp`)
 - [Hipcall](https://www.hipcall.com.tr) — Bulut santral, çağrı merkezi ve CRM platformu.
 
 ## Lisans
@@ -137,4 +151,4 @@ npm test
 
 ---
 
-Developed by [Hipcall](https://www.hipcall.com.tr) • [Hipcall Geliştirici Portalı](https://developers.hipcall.com.tr/)
+Developed by [Hipcall](https://www.hipcall.com.tr) • [Hipcall Geliştirici Portalı](https://developers.hipcall.com.tr)
