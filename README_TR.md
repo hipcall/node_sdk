@@ -131,7 +131,7 @@ npm test
 - [HipcallNodeSdk](https://github.com/hipcall/node_sdk) - TypeScript/Node.js için resmi Hipcall API SDK'sı.
 - [HipcallNodeWebrtcSdk](https://github.com/hipcall/node_webrtc_sdk) - JavaScript/TypeScript için resmi Hipcall WebRTC & SIP SDK'sı.
 - [HipcallPythonSdk](https://github.com/hipcall/python_sdk) - Python için resmi Hipcall API SDK'sı.
-- [HipcallDotnetSdk](https://github.com/Fabsava/hipcall-sdk-dotnet) - C# / .NET için Hipcall API v3 SDK'sı.
+- [HipcallDotnetSdk](https://github.com/hipcall/dotnet-sdk) - C# / .NET için resmi Hipcall API SDK'sı.
 - [HipcallSdk](https://github.com/hipcall/elixir_sdk) - Elixir için resmi Hipcall API SDK'sı.
 - [HipcallRubySdk](https://github.com/hipcall/ruby-sdk) - Ruby için resmi Hipcall API SDK'sı.
 - [HipcallPhpSdk](https://github.com/hipcall/php_sdk) - PHP için resmi Hipcall API SDK'sı.
